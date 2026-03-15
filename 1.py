@@ -1,0 +1,17 @@
+try:
+    srcfile=open("read.txt","r+")
+    TempBuffer=srcfile.readline()
+    print(TempBuffer)
+    srcfile.seek(0)
+    TempBuffer2=srcfile.readlines()
+    print(TempBuffer2)
+    srcfile.seek(0)
+    TempBuffer3=srcfile.read()
+    print(TempBuffer3)
+    destfile=open("write.txt","w+")
+    destfile.write(TempBuffer3)
+    destfile.writelines(TempBuffer3)
+except FileNotFoundError:
+    print("file doesn't exist on Disk!")
+srcfile.close()
+destfile.close()
